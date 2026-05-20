@@ -1,0 +1,21 @@
+// fs-n
+$font-size-base: 1rem;
+$font-sizes: (
+  "12": $font-size-base * 0.75,
+  "14": $font-size-base * 0.875,
+  "64": $font-size-base * 4,
+);
+
+@for $i from 4 through 10 {
+  $px: $i * 4;
+  $rem: $px / 16;
+  $font-sizes: map-merge(
+    $font-sizes,
+    (
+      "#{$px}": #{$rem}rem,
+    )
+  );
+}
+
+$paragraph-margin-bottom: none;
+$headings-margin-bottom: none;

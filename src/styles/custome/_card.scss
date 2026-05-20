@@ -1,0 +1,78 @@
+.card-hover {
+  transition: all 0.3s ease-in-out;
+
+  img {
+    transition: transform 0.3s ease-in-out;
+    will-change: transform;
+  }
+
+  &:hover {
+    box-shadow: 8px 8px 0 0 $primary-2;
+
+    img {
+      transform: scale(1.1);
+    }
+  }
+
+  &:active {
+    box-shadow: 5px 5px 0 0 $primary-3;
+
+    img {
+      transform: scale(1);
+    }
+  }
+}
+
+.shadow-container {
+  margin-bottom: -8px;
+  padding-bottom: 8px;
+}
+
+// .scrollbar-cust {
+// }
+
+// // ✨ 關鍵修正：將捲軸兩端的按鈕設為不顯示
+
+// //1. 針對 Chrome, Safari, Edge
+// &::-webkit-scrollbar {
+//   height: 50px; // 這是捲軸的粗細
+//   background-color: transparent;
+//   border-radius: 20px;
+// }
+// //   &::-webkit-scrollbar-track {
+// //     background: $secondary-3;
+// //     margin: 50px 2px;
+// //   }
+// &::-webkit-scrollbar-thumb {
+//   background-color: $secondary-5;
+//   border-radius: 20px;
+//   &:hover {
+//     background-color: rgb(246, 21, 179) !important;
+//   }
+// }
+// &:hover {
+//   &::-webkit-scrollbar-thumb {
+//     background-color: rgb(246, 21, 179) !important;
+//   }
+// }
+// // 2. 針對 Firefox (Firefox 不支援高度設定，只能改顏色)
+// scrollbar-color: $secondary-2 $secondary-3; // [滑塊顏色] [軌道顏色]
+// scrollbar-width: thin;
+
+// // 3. 針對 IE / Edge
+// // 2. ✨ 移除箭頭：強制將所有按鈕元件隱藏並歸零
+// &::-webkit-scrollbar-button,
+// &::-webkit-scrollbar-button:start,
+// &::-webkit-scrollbar-button:end,
+// &::-webkit-scrollbar-button:vertical:start:increment,
+// &::-webkit-scrollbar-button:vertical:start:decrement,
+// &::-webkit-scrollbar-button:vertical:end:increment,
+// &::-webkit-scrollbar-button:vertical:end:decrement,
+// &::-webkit-scrollbar-button:horizontal:start:increment,
+// &::-webkit-scrollbar-button:horizontal:start:decrement,
+// &::-webkit-scrollbar-button:horizontal:end:increment,
+// &::-webkit-scrollbar-button:horizontal:end:decrement {
+//   display: none !important;
+//   width: 0 !important;
+//   height: 0 !important;
+// }

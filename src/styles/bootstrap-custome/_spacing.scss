@@ -1,0 +1,13 @@
+// class名稱對應實際的px： m-4 = 4px； m-100 = 100px
+$spacer: 1rem;
+
+$spacers: (
+  0: 0,
+);
+
+@for $i from 1 through 25 {
+  $value: $i * 4;
+  $rem-value: $value / 16;
+
+  $spacers: map-merge($spacers, (#{$value}: #{$rem-value}rem));
+}

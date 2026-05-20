@@ -1,0 +1,53 @@
+.hero-swiper-ratio {
+  aspect-ratio: 351/280;
+
+  @include media-breakpoint-up(lg) {
+    aspect-ratio: 16/9;
+  }
+}
+
+.custom-page {
+  position: static !important;
+  transform: none !important;
+
+  .hero-bullet {
+    width: 8px;
+    height: 8px;
+    display: inline-block;
+    background-color: $primary-3;
+    transition: all 0.3s ease-in-out;
+
+    @include media-breakpoint-up(md) {
+      width: 12px;
+      height: 12px;
+    }
+
+    @include media-breakpoint-up(lg) {
+      width: 16px;
+      height: 16px;
+    }
+
+    &.swiper-pagination-bullet-active {
+      background-color: $primary-4;
+      width: 16px;
+      border-radius: 10px;
+      transform: scale(1.1);
+
+      @include media-breakpoint-up(md) {
+        width: 24px;
+      }
+
+      @include media-breakpoint-up(lg) {
+        width: 28px;
+      }
+    }
+  }
+}
+
+.swiper-wrapper {
+  display: flex !important;
+}
+
+.swiper-slide {
+  height: auto !important;
+}

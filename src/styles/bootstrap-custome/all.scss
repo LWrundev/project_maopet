@@ -1,0 +1,68 @@
+@import "../../.././node_modules/bootstrap/scss/functions";
+
+// 顏色變數
+@import "color-root";
+@import "spacing";
+@import "font";
+@import "../../.././node_modules/bootstrap/scss/variables";
+@import "../../.././node_modules/bootstrap/scss/variables-dark";
+
+$theme-colors: map-merge($theme-colors, $custom-theme-colors);
+
+@import "../../.././node_modules/bootstrap/scss/maps";
+
+$utilities-colors: map-merge($utilities-colors, $custom-theme-colors);
+
+@import "../../.././node_modules/bootstrap/scss/utilities";
+
+$letter-spacings: (
+  "t": 0.05em,
+  "n": 0.02em,
+);
+$utilities: map-merge(
+  $utilities,
+  (
+    // 第一個要改的：font-size
+    "font-size": map-merge(
+        map-get($utilities, "font-size"),
+        (
+          responsive: true,
+          values: $font-sizes,
+        )
+      ),
+    // 第二個要改的：letter-spacing
+    "letter-spacing": (
+        property: letter-spacing,
+        class: ls,
+        values: $letter-spacings,
+        // 修正為 values
+      )
+  )
+);
+
+@import "../../.././node_modules/bootstrap/scss/bootstrap";
+
+// --- 全域字距自動化設定 ---
+
+body {
+  // 內文預設使用 2% (Normal)
+  letter-spacing: map-get($letter-spacings, "n");
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6 {
+  // 標題預設使用 5% (Title)
+  // 使用 !important 確保優先級高於 body 的繼承，
+  // 但會被你手動加在標籤上的工具類 (如 .ls-n) 覆蓋，因為工具類也有 !important
+  letter-spacing: map-get($letter-spacings, "t") !important;
+}

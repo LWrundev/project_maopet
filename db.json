@@ -1,0 +1,595 @@
+{
+  "petProducts": [
+    {
+      "id": "cat-food-001",
+      "title": "【超越巔峰】全齡貓無穀雞肉飼料 - 挑嘴貓首選",
+      "mainCategory": "cat04",
+      "subCategory": "cat04-1",
+      "specOptions": {
+        "name": "規格",
+        "values": [
+          "3 公斤包裝 (附試吃包)",
+          "5 公斤包裝 (附試吃包)",
+          "7 公斤包裝 (附試吃包)",
+          "12 公斤包裝 (附試吃包)"
+        ]
+      },
+      "spec": {
+        "applicable": "成貓全年齡適用",
+        "packagingSize": "6.5L (3kg) / 11L (5kg) /15L (7kg) / 28L (13kg)",
+        "origin": "台灣製造 | 捷克寵物食品",
+        "validityPeriod": "標示於包裝 (約1年)"
+      },
+      "skus": [
+        {
+          "id": "sku-cf-3kg",
+          "petProductId": "cat-food-001",
+          "weight": "3kg",
+          "price": 650,
+          "stock": 42,
+          "soldCount": 150,
+          "dimensions": {
+            "packageSize": "25x15x10 cm",
+            "productSize": "20x12x8 cm",
+            "weightValue": 3.2
+          }
+        },
+        {
+          "id": "sku-cf-5kg",
+          "petProductId": "cat-food-001",
+          "weight": "5kg",
+          "price": 980,
+          "stock": 15,
+          "soldCount": 80,
+          "dimensions": {
+            "packageSize": "35x25x15 cm",
+            "productSize": "30x20x12 cm",
+            "weightValue": 5.3
+          }
+        },
+        {
+          "id": "sku-cf-7kg",
+          "petProductId": "cat-food-001",
+          "weight": "7kg",
+          "price": 1350,
+          "stock": 0,
+          "soldCount": 45,
+          "dimensions": {
+            "packageSize": "45x30x20 cm",
+            "productSize": "40x25x18 cm",
+            "weightValue": 7.5
+          }
+        },
+        {
+          "id": "sku-cf-12kg",
+          "petProductId": "cat-food-001",
+          "weight": "12kg",
+          "price": 2100,
+          "stock": 8,
+          "soldCount": 20,
+          "dimensions": {
+            "packageSize": "60x40x25 cm",
+            "productSize": "55x35x22 cm",
+            "weightValue": 12.8
+          }
+        }
+      ],
+      "tags": {
+        "id": "tag-1",
+        "label": "毛孩選物"
+      },
+      "activity": [
+        {
+          "id": "actag-1",
+          "label": "VIP 會員獨享"
+        },
+        {
+          "id": "actag-2",
+          "label": "周年慶，滿千送百"
+        }
+      ],
+      "description": [
+        "無穀配方減輕腸胃負擔，提升吸收效率",
+        "添加益生菌與 Omega-3 維持免疫與皮膚狀態",
+        "不含人工色素、防腐劑與副產品"
+      ],
+      "notices": [
+        "請置於陰涼乾燥處，避免陽光直射。",
+        "開封後請於兩個月內食用完畢。",
+        "大包裝 (12kg) 僅限宅配運送，不提供超商取貨。"
+      ],
+      "mainImage": "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+      "subImages": [
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg"
+      ]
+    },
+    {
+      "id": "cat-food-002",
+      "title": "毛孩凍乾小零嘴 - 貓狗適用",
+      "mainCategory": "cat04",
+      "subCategory": "cat04-1",
+      "specOptions": {
+        "name": "包裝重量",
+        "values": [
+          "100 公克",
+          "500 公克"
+        ]
+      },
+      "spec": {
+        "applicable": "成貓、成犬適用",
+        "packagingSize": "45x30 cm（袋裝）",
+        "origin": "台灣製造 | 捷克寵物食品",
+        "validityPeriod": "標示於包裝 (約1年)"
+      },
+      "skus": [
+        {
+          "id": "sku-food-002-1",
+          "petProductId": "cat-food-002",
+          "weight": "100g",
+          "price": 60,
+          "stock": 42,
+          "soldCount": 150,
+          "dimensions": {
+            "packageSize": "45x30 cm",
+            "productSize": "25x15 cm",
+            "weightValue": 0.1
+          }
+        },
+        {
+          "id": "sku-food-002-2",
+          "petProductId": "cat-food-002",
+          "weight": "500g",
+          "price": 250,
+          "stock": 15,
+          "soldCount": 80,
+          "dimensions": {
+            "packageSize": "45x30 cm",
+            "productSize": "10x25 cm",
+            "weightValue": 0.5
+          }
+        }
+      ],
+      "activity": [
+        {
+          "id": "tag-2",
+          "label": "周年慶，滿千送百",
+          "themeColor": "#dc3545"
+        }
+      ],
+      "description": [
+        "無穀配方減輕腸胃負擔，提升吸收效率",
+        "添加益生菌與 Omega-3 維持免疫與皮膚狀態",
+        "不含人工色素、防腐劑與副產品"
+      ],
+      "notices": [
+        "請置於陰涼乾燥處，避免陽光直射。",
+        "開封後請於兩個月內食用完畢。"
+      ],
+      "mainImage": "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+      "subImages": [
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg"
+      ]
+    },
+    {
+      "id": "cat-good-003",
+      "title": "舒壓洗毛精 - 貓用",
+      "mainCategory": "寵物 | 飼料用品",
+      "subCategory": "家具・玩具・其他用品",
+      "specOptions": {
+        "name": "包裝重量",
+        "values": [
+          "500 公克",
+          "750 公克"
+        ]
+      },
+      "spec": {
+        "applicable": "全齡貓適用",
+        "packagingSize": "45x30x15 cm",
+        "origin": "台灣製造 | 捷克寵物食品",
+        "validityPeriod": "標示於包裝 (約2年)"
+      },
+      "skus": [
+        {
+          "id": "cat-good-003-1",
+          "petProductId": "cat-good-003",
+          "weight": "100g",
+          "price": 60,
+          "stock": 42,
+          "soldCount": 150,
+          "dimensions": {
+            "packageSize": "45x30x15 cm",
+            "productSize": "25x15 cm",
+            "weightValue": 0.5
+          }
+        },
+        {
+          "id": "cat-good-003-2",
+          "petProductId": "cat-good-003",
+          "weight": "500g",
+          "price": 250,
+          "stock": 15,
+          "soldCount": 80,
+          "dimensions": {
+            "packageSize": "45x30 cm",
+            "productSize": "10x25 cm",
+            "weightValue": 0.75
+          }
+        }
+      ],
+      "activity": [
+        {
+          "id": "actag-2",
+          "label": "周年慶，滿千送百",
+          "themeColor": "#dc3545"
+        }
+      ],
+      "description": [
+        "溫和清潔、敏感皮膚適用",
+        "幫助調理肌膚皮脂分泌",
+        "不含人工色素、防腐劑與副產品"
+      ],
+      "notices": [
+        "請置於陰涼乾燥處，避免陽光直射。",
+        "開封後請於十二個月內食用完畢。"
+      ],
+      "mainImage": "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+      "subImages": [
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg"
+      ]
+    },
+    {
+      "id": "smart-feeder-001",
+      "title": "【智寵生活】App 遠端智能定時餵食器 - 視訊通話旗艦款",
+      "mainCategory": "cat04",
+      "subCategory": "cat04-3",
+      "specOptions": {
+        "name": "儲糧容量",
+        "values": [
+          "3.5公升 經典款 (無視訊)",
+          "5公升 視訊款 (附夜視功能)",
+          "7公升 專業款 (雙碗設計)"
+        ]
+      },
+      "spec": {
+        "applicable": "貓、中小型犬適用",
+        "packagingSize": "25x25x40 cm / 30x30x45 cm / 35x35x50 cm",
+        "origin": "台灣品牌 | 中國製造",
+        "validityPeriod": "原廠保固兩年 (非人為因素)"
+      },
+      "skus": [
+        {
+          "id": "sku-sf-35l",
+          "petProductId": "smart-feeder-001",
+          "weight": "2.2kg",
+          "price": 1880,
+          "stock": 25,
+          "soldCount": 412,
+          "dimensions": {
+            "packageSize": "25x25x40 cm",
+            "productSize": "19x19x32 cm",
+            "weightValue": 2.5
+          }
+        },
+        {
+          "id": "sku-sf-5l",
+          "petProductId": "smart-feeder-001",
+          "weight": "2.8kg",
+          "price": 3200,
+          "stock": 12,
+          "soldCount": 850,
+          "dimensions": {
+            "packageSize": "30x30x45 cm",
+            "productSize": "22x22x38 cm",
+            "weightValue": 3.1
+          }
+        },
+        {
+          "id": "sku-sf-7l",
+          "petProductId": "smart-feeder-001",
+          "weight": "3.5kg",
+          "price": 4500,
+          "stock": 5,
+          "soldCount": 120,
+          "dimensions": {
+            "packageSize": "35x35x50 cm",
+            "productSize": "26x26x42 cm",
+            "weightValue": 4
+          }
+        }
+      ],
+      "tags": {
+        "id": "tag-smart-tech",
+        "label": "智能家居"
+      },
+      "activity": [],
+      "description": [
+        "App 遠端一鍵餵食，即使不在家也能精準控管出糧份量",
+        "1080P 高清鏡頭搭配 110 度廣角，支援雙向語音與即時監看",
+        "獨家防卡糧葉輪設計，適配 2-12mm 各種形狀乾糧"
+      ],
+      "notices": [
+        "本產品僅限放置乾糧，請勿放入濕食或零食條。",
+        "請定期更換蓋子內部的乾燥劑袋，以保持飼料新鮮。",
+        "斷電時將自動切換為電池供電模式（需自行另購電池）。"
+      ],
+      "mainImage": "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+      "subImages": [
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg"
+      ]
+    },
+    {
+      "id": "cat-tower-008",
+      "title": "【森林系】頂天立地實木貓跳台 - 多功能豪華組合",
+      "mainCategory": "cat04",
+      "subCategory": "cat04-3",
+      "specOptions": {
+        "name": "配置組合",
+        "values": [
+          "基本款 (三層平台)",
+          "豪華款 (含太空艙/貓窩)",
+          "全方位旗艦款 (含劍麻梯/透明跳板)"
+        ]
+      },
+      "spec": {
+        "applicable": "貓咪多貓家庭適用",
+        "packagingSize": "65x50x30 cm / 80x60x40 cm",
+        "origin": "台灣設計 | 紐西蘭松木",
+        "validityPeriod": "結構保固一年 (五金扣件)"
+      },
+      "skus": [
+        {
+          "id": "sku-ct-basic",
+          "petProductId": "cat-tower-008",
+          "weight": "12kg",
+          "price": 2800,
+          "stock": 18,
+          "soldCount": 45,
+          "dimensions": {
+            "packageSize": "65x50x30 cm",
+            "productSize": "60x40x120 cm",
+            "weightValue": 13.5
+          }
+        },
+        {
+          "id": "sku-ct-luxury",
+          "petProductId": "cat-tower-008",
+          "weight": "18kg",
+          "price": 4250,
+          "stock": 10,
+          "soldCount": 68,
+          "dimensions": {
+            "packageSize": "75x55x35 cm",
+            "productSize": "70x50x165 cm",
+            "weightValue": 19.8
+          }
+        },
+        {
+          "id": "sku-ct-flagship",
+          "petProductId": "cat-tower-008",
+          "weight": "25kg",
+          "price": 6800,
+          "stock": 3,
+          "soldCount": 22,
+          "dimensions": {
+            "packageSize": "85x65x45 cm",
+            "productSize": "80x60x210 cm",
+            "weightValue": 27.2
+          }
+        }
+      ],
+      "tags": {
+        "id": "tag-furniture",
+        "label": "毛孩選物"
+      },
+      "activity": [],
+      "description": [
+        "選用高品質天然松木實木板，無噴漆異味，守護毛孩健康",
+        "全柱體纏繞高品質加粗劍麻繩，提供耐磨抓感，減少家具損壞",
+        "穩固結構設計，底座加重處理，即使多貓衝撞也不易晃動偏移"
+      ],
+      "notices": [
+        "本產品為 DIY 組裝商品，內附安裝工具與說明書。",
+        "實木材質紋理各異，存在天然木節屬正常現象，非瑕疵。",
+        "大件家具僅限宅配運送，不適用超商取貨服務。"
+      ],
+      "mainImage": "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+      "subImages": [
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg"
+      ]
+    },
+    {
+      "id": "dog-snack-N003",
+      "title": "【腸胃守護】犬用益生菌咀嚼零食",
+      "mainCategory": "cat04",
+      "subCategory": "cat04-1",
+      "specOptions": {
+        "name": "包裝規格",
+        "values": [
+          "經濟袋裝 (30 錠入)",
+          "家庭瓶裝 (90 錠入)",
+          "超值組合 (90 錠 x 3 瓶)"
+        ]
+      },
+      "spec": {
+        "applicable": "全齡犬適用 (特別推薦高齡與腸胃敏感犬)",
+        "packagingSize": "15x20 cm (袋) / 10x10x15 cm (瓶)",
+        "origin": "台灣製造 | 澳洲進口益生菌粉",
+        "validityPeriod": "標示於包裝 (約18個月)"
+      },
+      "skus": [
+        {
+          "id": "sku-N003-30",
+          "petProductId": "dog-snack-N003",
+          "weight": "150g",
+          "price": 350,
+          "stock": 105,
+          "soldCount": 620,
+          "dimensions": {
+            "packageSize": "15x20x5 cm",
+            "productSize": "2x2 cm/錠",
+            "weightValue": 0.2
+          }
+        },
+        {
+          "id": "sku-N003-90",
+          "petProductId": "dog-snack-N003",
+          "weight": "450g",
+          "price": 880,
+          "stock": 48,
+          "soldCount": 315,
+          "dimensions": {
+            "packageSize": "10x10x15 cm",
+            "productSize": "2x2 cm/錠",
+            "weightValue": 0.55
+          }
+        },
+        {
+          "id": "sku-N003-bundle",
+          "petProductId": "dog-snack-N003",
+          "weight": "1.35kg",
+          "price": 2380,
+          "stock": 15,
+          "soldCount": 82,
+          "dimensions": {
+            "packageSize": "30x15x20 cm",
+            "productSize": "2x2 cm/錠",
+            "weightValue": 1.8
+          }
+        }
+      ],
+      "tags": {
+        "id": "tag-health",
+        "label": "機能保健"
+      },
+      "activity": [
+        {
+          "id": "actag-1",
+          "label": "VIP 會員獨享"
+        },
+        {
+          "id": "actag-2",
+          "label": "周年慶，滿千送百"
+        }
+      ],
+      "description": [
+        "每錠含 50 億活性益生菌，幫助維持腸道菌道平衡",
+        "特殊軟質咀嚼設計，模擬肉乾口感，適口性極佳，適合挑食狗狗",
+        "添加天然綜合酵素，有效緩解排便異味與腹脹困擾"
+      ],
+      "notices": [
+        "本產品為副食零食，不可取代主食。建議每日攝取量參考包裝說明。",
+        "本產品含有魚油成分，過敏體質犬隻請諮詢獸醫後食用。",
+        "請放置於孩童無法取得處，避免誤食。"
+      ],
+      "mainImage": "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+      "subImages": [
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+        "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg"
+      ]
+    }
+  ],
+  "petNavigations": {
+    "event": [
+      {
+        "id": "cat01",
+        "title": "新品報到",
+        "icon": "FireIcon",
+        "path": "new",
+        "items": []
+      },
+      {
+        "id": "cat02",
+        "title": "冠軍排名",
+        "icon": "MedalIcon",
+        "path": "grate",
+        "items": []
+      },
+      {
+        "id": "cat03",
+        "title": "限時搶購",
+        "icon": "ClockClockwiseIcon",
+        "path": "limite-sale",
+        "items": [
+          {
+            "id": "cat03-1",
+            "title": "毛孩健康季 🐾 全面 85 折",
+            "path": "limite-event"
+          },
+          {
+            "id": "cat03-2",
+            "title": "周年慶 🎂 滿千折百",
+            "path": "year-event"
+          }
+        ]
+      }
+    ],
+    "categories": [
+      {
+        "id": "cat04",
+        "title": "寵物 | 飼料用品",
+        "icon": "PawPrintIcon",
+        "path": "pet-goods"
+      }
+    ],
+    "subCategories": [
+      {
+        "id": "cat04-1",
+        "parentId": "cat04",
+        "title": "飼料・罐頭・零食",
+        "path": "food"
+      },
+      {
+        "id": "cat04-2",
+        "parentId": "cat04",
+        "title": "衣服・項圈・吊牌",
+        "path": "clothing"
+      },
+      {
+        "id": "cat04-3",
+        "parentId": "cat04",
+        "title": "家具・玩具・其他用品",
+        "path": "supplies"
+      }
+    ]
+  },
+  "petCarts": [
+    {
+      "skuId": "cat-good-003-1",
+      "petProductsId": "cat-good-003",
+      "quantity": 1,
+      "createAt": "2026-05-11T15:00:53.258Z",
+      "id": 1
+    }
+  ],
+  "petOrders": [
+    {
+      "name": "林凹",
+      "phone": "0912345678",
+      "email": "my+tag@gmail.com",
+      "address": "葛試試與撲撲亂呼呼12巷1號",
+      "paymentMethod": "信用卡",
+      "note": "",
+      "orderItems": [
+        {
+          "id": "1",
+          "title": "【超越巔峰】全齡貓無穀雞肉飼料 - 挑嘴貓首選",
+          "price": 650,
+          "weight": "3kg",
+          "image": "/images/product/kabo-RKDRI_LK9c0-unsplash.jpg",
+          "quantity": 2,
+          "petProductsId": "cat-food-001"
+        }
+      ],
+      "orderPrice": 1300,
+      "createdAt": "2026-05-11T13:36:00.983Z",
+      "status": "pending",
+      "paymentStatus": "pending",
+      "id": 1
+    }
+  ]
+}

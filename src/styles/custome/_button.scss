@@ -1,0 +1,134 @@
+.hover-bg-pm2 {
+  &:hover {
+    background-color: $primary-2 !important;
+  }
+}
+
+.hover-bg-b1 {
+  &:hover {
+    background-color: $black-1 !important;
+  }
+}
+
+.hover-bg-sd2 {
+  &:hover {
+    background-color: $secondary-2 !important;
+  }
+}
+
+.hover-bold {
+  &:hover {
+    font-weight: bold !important;
+  }
+}
+
+.hover-border-2 {
+  &:hover {
+    border-width: 2px !important;
+  }
+}
+%btn-reset {
+  line-height: 0;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background-color: transparent;
+  padding: 0; // 根據需求調整
+}
+
+.btn-icon {
+  @extend %btn-reset;
+
+  border-radius: 50px;
+  padding: 8px; // 確保點擊範圍與圓形比例
+  transition: all 0.3s ease-in-out;
+
+  &:hover {
+    background-color: $primary-2;
+    transform: rotate(10deg);
+  }
+
+  &:active {
+    background-color: $primary-3 !important;
+    transform: rotate(-5deg);
+    transition: all 0.1s; // 按下反應快一點，體感更順暢
+  }
+
+  &:focus-visible {
+    // 只有鍵盤操作時顯示微弱發光
+    box-shadow: 0 0 0 1px $primary-2 !important;
+  }
+}
+
+.nav-icon {
+  @extend %btn-reset;
+
+  padding: 8px;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: $primary-4;
+  }
+
+  &:active {
+    opacity: 0.7; // 按下時給予視覺回饋
+  }
+}
+
+.btn-main {
+  background-color: $primary-4;
+  color: $white;
+
+  &:hover {
+    background-color: $primary-5;
+    color: $white;
+  }
+
+  & .disable {
+    background-color: $black-1;
+    color: $black-3;
+  }
+}
+
+.btn-outline-main {
+  border: 2px solid $primary-4;
+  color: $primary-5;
+  background-color: $secondary-2;
+
+  &:hover {
+    background-color: $secondary-4;
+  }
+
+  & .disable {
+    border-color: $black-3;
+    color: $black-3;
+    background-color: $black-2;
+  }
+}
+
+.btn-text {
+  background-color: transparent;
+
+  &:hover {
+    font-weight: bold;
+  }
+
+  & .disable {
+    color: $black-3;
+  }
+}
+
+.btn-select {
+  background-color: transparent;
+  border: 1px solid $primary-5;
+
+  &:hover {
+    color: $primary-4;
+    border-color: $primary-4;
+  }
+
+  &.active {
+    background-color: $primary-2;
+    border-width: 2px;
+  }
+}

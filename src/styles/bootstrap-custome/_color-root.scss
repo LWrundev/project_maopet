@@ -1,0 +1,45 @@
+// scss-docs-start theme-color-variables
+$primary: #896848;
+$primary-1: #f6ede3;
+$primary-2: #eedac7;
+$primary-3: #deab78;
+$primary-4: #896848;
+$primary-5: #3e2d1d;
+$secondary: #ffea8c;
+$secondary-1: #fefcec;
+$secondary-2: #fefae0;
+$secondary-3: #ffea8c;
+$secondary-4: #f4c859;
+$secondary-5: #e5a800;
+$black-1: #e7e7e7;
+$black-2: #cecece;
+$black-3: #b6b6b6;
+$black-4: #9d9d9d;
+$black-5: #858585;
+$black-6: #6a6a6a;
+$black-7: #505050;
+$black-8: #353535;
+$black-9: #1b1b1b;
+$danger: #ff3f3f;
+// color-map
+$custom-theme-colors: (
+  "pm-1": $primary-1,
+  "pm-2": $primary-2,
+  "pm-3": $primary-3,
+  "pm-4": $primary-4,
+  "pm-5": $primary-5,
+  "sd-1": $secondary-1,
+  "sd-2": $secondary-2,
+  "sd-3": $secondary-3,
+  "sd-4": $secondary-4,
+  "sd-5": $secondary-5,
+  "black-1": $black-1,
+  "black-2": $black-2,
+  "black-3": $black-3,
+  "black-4": $black-4,
+  "black-5": $black-5,
+  "black-6": $black-6,
+  "black-7": $black-7,
+  "black-8": $black-8,
+  "black-9": $black-9,
+);
