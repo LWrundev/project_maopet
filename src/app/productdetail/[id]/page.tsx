@@ -96,15 +96,15 @@ export default function ProductDetail() {
                       </div>
                     )}
                   </div>
-                  <SelectArea product={product} />
+                  {product && <SelectArea product={product} />}
                 </div>
               </div>
             </section>
             <section className="rounded-5 container">
-              <ProductTabbed product={product} />
+              {product && <ProductTabbed product={product} />}
             </section>
             <section className="py-lg-32 container py-16">
-              <Recommen product={product} />
+              {product && <Recommen product={product} />}
             </section>
           </>
         )}
