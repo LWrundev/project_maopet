@@ -47,7 +47,7 @@ export default function Home() {
               Array.isArray(productList) &&
               productList?.map((product) => (
                 <div className="col-lg-3 col-md-6 col-9" key={product.id}>
-                  <ProductCard product={product} isClient={isClient} />
+                  <ProductCard product={product} />
                 </div>
               ))
             ) : (
