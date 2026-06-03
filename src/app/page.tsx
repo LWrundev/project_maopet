@@ -29,14 +29,6 @@ export default function Home() {
     isLoading,
     isError,
   } = useFetch(productRequest.getAll, { _limit: 4 });
-  console.log("", typeof productList);
-  console.log(Array.isArray(productList));
-
-  const testData = async () => {
-    const res = await axios.get(`http://localhost:3001/petProducts?_page=1`);
-    console.log("teest", res);
-  };
-  testData();
 
   return (
     <>
@@ -52,6 +44,7 @@ export default function Home() {
             {isLoading ? (
               <p className="h5 fs-md-32 text-sd-5 text-center">載入中</p>
             ) : !isError ? (
+              Array.isArray(productList) &&
               productList?.map((product) => (
                 <div className="col-lg-3 col-md-6 col-9" key={product.id}>
                   <ProductCard product={product} isClient={isClient} />

@@ -116,3 +116,17 @@
     }
   }
 }
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  background-color: #a7b1e2;
+  list-style: none;
+}
+
+.nav-link {
+  display: block;
+  padding: 14px 36px;
+  font-size: 18px;
+  font-weight: bold;
+}
