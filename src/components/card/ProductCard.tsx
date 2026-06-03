@@ -3,7 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
 import { ShoppingCartIcon, HeartStraightIcon } from "@phosphor-icons/react";
-export default function ProductCard({ product }) {
+interface ProductCardProp {
+  product: Product;
+}
+export default function ProductCard({ product }: ProductCardProp) {
   return (
     <>
       <div

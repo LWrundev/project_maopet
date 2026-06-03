@@ -3,7 +3,11 @@ import Link from "next/link";
 import clsx from "clsx";
 import { LightbulbFilamentIcon } from "@phosphor-icons/react";
 
-export default function ExpertCard({ expert, isClient }) {
+interface ExpertCardProps {
+  expert: ExpertTalk;
+}
+
+export default function ExpertCard({ expert }: ExpertCardProps) {
   return (
     <>
       <div
@@ -35,12 +39,10 @@ export default function ExpertCard({ expert, isClient }) {
           </span>
         </div>
         <div className="d-flex align-items-center">
-          {isClient && (
-            <LightbulbFilamentIcon
-              className="fs-20 fs-lg-24 me-4"
-              style={{ lineHeight: 0 }}
-            />
-          )}
+          <LightbulbFilamentIcon
+            className="fs-20 fs-lg-24 me-4"
+            style={{ lineHeight: 0 }}
+          />
 
           <span className="fw-bold">{expert.job}</span>
         </div>

@@ -93,3 +93,20 @@ interface CartRedux {
   quantity: number;
   petProductsId?: string;
 }
+
+interface Article {
+  id: string;
+  image: string;
+  title: string;
+  summary: string;
+  update: string;
+}
+
+interface ExpertTalk {
+  id: string;
+  image: string;
+  title: string;
+  job: string;
+  name: string;
+  content: string;
+}

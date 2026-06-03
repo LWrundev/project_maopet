@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-export default function ArticleCard({ article }) {
+interface ArticleCardProps {
+  article: Article;
+}
+export default function ArticleCard({ article }: ArticleCardProps) {
   return (
     <>
       <div className="card bg-pm-1 rounded-4 card-hover h-100 border-0">

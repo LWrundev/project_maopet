@@ -181,7 +181,7 @@ export default function Home() {
             {expertTalk.map((expert) => {
               return (
                 <div className="col-md-6 col-lg-3 col-9" key={expert.id}>
-                  <ExpertCard expert={expert} isClient={isClient} />
+                  <ExpertCard expert={expert} />
                 </div>
               );
             })}
