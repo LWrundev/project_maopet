@@ -3,7 +3,7 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useAppSelector } from "./useReduxHooks";
 import { setCart, setError, setStatus } from "@/slices/cartSlice";
-import { cartRequest } from "@/utils/requstService";
+import { cartRequest } from "@/lib/requests/cartRequest";
 
 export function useClearCart() {
   const dispatch = useDispatch();
@@ -18,7 +18,7 @@ export function useClearCart() {
 
       // Promise.all() 回傳一個 Promise 物件，用map組成陣列，同時發請求。
 
-      await Promise.all(cartData.map((cart) => cartRequest.delOne(cart.id)));
+      await cartRequest.delAll();
       // 清空redux裡的資料，再更改狀態
       dispatch(setCart([]));
       dispatch(setStatus("succeed"));

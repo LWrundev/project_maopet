@@ -56,7 +56,7 @@ export default function OrderModal({
               </tr>
               <tr>
                 <th>付款方式</th>
-                <td>{tempOrder?.paymentMethod}</td>
+                <td>{tempOrder?.payment_method}</td>
               </tr>
               <tr>
                 <th>訂單備註</th>

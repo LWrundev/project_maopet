@@ -3,44 +3,57 @@
 import clsx from "clsx";
 
 import MenuItem from "./MenuItem";
+import { Category, Event, SubCategory, SubEvent } from "@/types";
 
-// 渲染分類選單
+// 渲染分類選單: 先活動表，再分類表
 
 export default function catMenuBase({
-  catData,
+  categories,
+  subCategories,
+  events,
+  subEvent,
   mainCatPath,
   subCatPath,
   eventPath,
-  tagPath,
+  subEventPath,
 }: {
-  catData: NavData;
+  categories: Category[];
+  subCategories: SubCategory[];
+  events: Event[];
+  subEvent: SubEvent[];
   mainCatPath: string;
   subCatPath: string;
   eventPath: string;
-  tagPath: string;
+  subEventPath: string;
 }) {
-  //將主副分類合併成一個巢狀物件
-  const categories = catData?.categories.map((cat) => ({
+  // - ✅將主副分類合併成一個巢狀物件
+
+  // -- 分類 + 子分類
+  const categoryFull = categories.map((cat) => ({
     ...cat,
-    subCategories: catData?.subCategories.filter(
-      (sub) => sub?.parentId === cat.id,
-    ),
+    subItems: subCategories.filter((sub) => sub.parent_id === cat.id),
+  }));
+
+  // -- 活動 + 子活動
+  const eventsFull = events.map((e) => ({
+    ...e,
+    subItems: subEvent.filter((sub) => sub.parent_id === e.id),
   }));
 
   return (
     <ul className={clsx("d-flex flex-column gap-8", "w-100", "list-unstyled")}>
       {
         //活動列表
-        catData.event.map((e) => {
-          return e.items.length !== 0 ? (
+        eventsFull.map((e) => {
+          return e.subItems.length !== 0 ? (
             <MenuItem
               key={e.id}
               title={e.title}
               path={e.path}
               icon={e.icon}
-              items={e.items}
-              mainCatPath={eventPath}
-              subCatPath={tagPath}
+              items={e.subItems}
+              mainPath={eventPath}
+              subPath={subEventPath}
               isEvent
             />
           ) : (
@@ -49,9 +62,9 @@ export default function catMenuBase({
               title={e.title}
               path={e.path}
               icon={e.icon}
-              items={e.items}
-              mainCatPath={mainCatPath}
-              subCatPath={subCatPath}
+              items={e.subItems}
+              mainPath={eventPath}
+              subPath={subEventPath}
               isEvent
             />
           );
@@ -59,16 +72,16 @@ export default function catMenuBase({
       }
       {
         //分類列表
-        categories.map((cat) => {
-          return cat.subCategories.length !== 0 ? (
+        categoryFull.map((cat) => {
+          return cat.subItems.length !== 0 ? (
             <MenuItem
               key={cat.id}
               title={cat.title}
               path={cat.path}
               icon={cat.icon}
-              items={cat.subCategories}
-              mainCatPath={mainCatPath}
-              subCatPath={subCatPath}
+              items={cat.subItems}
+              mainPath={mainCatPath}
+              subPath={subCatPath}
             />
           ) : (
             <MenuItem
@@ -76,9 +89,9 @@ export default function catMenuBase({
               title={cat.title}
               path={cat.path}
               icon={cat.icon}
-              items={cat.subCategories}
-              mainCatPath={mainCatPath}
-              subCatPath={subCatPath}
+              items={cat.subItems}
+              mainPath={mainCatPath}
+              subPath={subCatPath}
             />
           );
         })

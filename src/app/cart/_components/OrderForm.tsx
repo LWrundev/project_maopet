@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import clsx from "clsx";
+import dayjs from "dayjs";
 
 import { CheckoutFormSchema, PAYMENT_OPTIONS } from "@/types/typeForm";
 import InputText from "@/components/form/InputText";
@@ -11,7 +12,7 @@ import TextArea from "@/components/form/TextArea";
 import OrderModal from "./OrderModal";
 import { useAppSelector } from "@/customHook/useReduxHooks";
 import { cartTotalPrice } from "@/slices/cartSlice";
-import { orderRequest } from "@/utils/requstService";
+import { orderRequestClient } from "@/lib/requests/orderRequestClient";
 import { useClearCart } from "@/customHook/useClearCart";
 
 export default function OrderForm() {
@@ -27,7 +28,7 @@ export default function OrderForm() {
       phone: "",
       email: "",
       address: "",
-      paymentMethod: "信用卡",
+      payment_method: "信用卡",
       note: "",
     },
     mode: "all",
@@ -49,7 +50,7 @@ export default function OrderForm() {
   };
 
   // isFinalSubmitting: 控制資料是否能被POST，
-  // 原本 isSubmitting 處理的是 form 本身的資料輸送，而這次另外用modal送資料，所以要自定義一個開關
+  // -- 原本 isSubmitting 處理的是 form 本身的資料輸送，而這次另外用modal送資料，所以要自定義一個開關
   const [isFinalSubmitting, setIsFinalSubmitting] = useState(false);
 
   const onClearCart = useClearCart();
@@ -61,18 +62,22 @@ export default function OrderForm() {
     try {
       setIsFinalSubmitting(true);
       // - 制定POST的data內容
-      const orderData = {
+      const timestamp = dayjs().format("YYYYMMDDHHmmss");
+
+      const orderInfo = {
         ...tempOrder,
-        orderItems: cartData,
-        orderPrice: finalPrice,
-        createdAt: new Date().toISOString(),
-        status: "pending",
-        paymentStatus: "pending",
+        order_no: `ORD${timestamp}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`,
+        order_price: finalPrice,
+        payment_status: "pending",
+        shipping_status: "pending",
       };
-      await orderRequest.postNew(orderData);
+      await orderRequestClient.postNew(orderInfo, cartData);
+
+      // - POST完成後，清空購物車並關閉modal
       onClearCart();
       setShowModal(false);
     } catch (error) {
+      console.log("😭", error);
     } finally {
       setIsFinalSubmitting(false);
     }
@@ -124,7 +129,7 @@ export default function OrderForm() {
           />
           <Select
             label="付款方式"
-            name="paymentMethod"
+            name="payment_method"
             options={PAYMENT_OPTIONS}
             register={register}
             errors={errors}

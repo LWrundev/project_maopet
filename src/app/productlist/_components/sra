@@ -1,0 +1,53 @@
+        <main>
+          {/* {行動版商品分類選單} */}
+          <CatMenuOffCanva
+            catData={navData}
+            categorise={allCategories}
+            mainCatPath={mainCatPath || ""}
+            subCatPath={subCatPath || ""}
+            eventPath={eventPath || ""}
+            tagPath={tagPath || ""}
+          />
+
+          <section>
+            <div className="row">
+              {/* {商品導航} */}
+              <div className="col-lg-3 d-none d-lg-block">
+                <h3
+                  className={clsx(
+                    "mb-8 pb-12",
+                    "fw-bold border-bottom border-pm-3 border-2",
+                  )}
+                >
+                  產品分類
+                </h3>
+
+                <div className="">
+                  <CatMenuBase
+                    catData={navData}
+                    mainCatPath={mainCatPath || ""}
+                    subCatPath={subCatPath || ""}
+                    eventPath={eventPath || ""}
+                    tagPath={tagPath || ""}
+                  />
+                </div>
+              </div>
+              {/* {商品列表} */}
+              <div className="col-lg-9 col-12">
+                <section aria-label="商品列表">
+                  <ProductListLayout
+                    productData={productData}
+                    currentPage={currentPage}
+                    totalData={totalData}
+                  />
+                </section>
+                <section className="mt-lg-60 mt-md-40 mt-20">
+                  <ProductPagination
+                    currentPage={currentPage}
+                    totalPage={totalPage}
+                  />
+                </section>
+              </div>
+            </div>
+          </section>
+        </main>

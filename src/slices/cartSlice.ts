@@ -1,11 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@/store";
-import { act } from "react";
+
+import { CartFull, CartRedux } from "@/types";
 
 interface CartState {
   items: CartRedux[];
-  status: "idle" | "loading" | "succeed" | "fail";
+  status: "idle" | "loading" | "succeed" | "fail"; // - 購物車請求狀態
   error: string | null;
 }
 const initialState: CartState = {
@@ -28,19 +29,17 @@ export const cartSlice = createSlice({
     },
 
     // 把GET 到的購物車原始資料整理成想要的內容
-    setCart: (state, action: PayloadAction<cart[]>) => {
+    setCart: (state, action: PayloadAction<CartFull[]>) => {
       state.items = action.payload.map((cart) => {
-        const targetSku = cart.petProducts?.skus.find(
-          (s) => s.id === cart.skuId,
-        );
         return {
-          id: String(cart.id),
-          title: cart.petProducts?.title || "找不到商品",
-          price: targetSku?.price || 0,
-          weight: targetSku?.weight,
-          image: cart.petProducts?.mainImage || "",
-          quantity: cart.quantity,
-          petProductsId: cart.petProductsId,
+          id: cart.id,
+          sku_id: cart.sku_id || "錯誤的商品ID",
+          product_title: cart.product_skus?.products?.title || "找不到商品",
+          price: cart.product_skus?.price || 99999,
+          title: cart.product_skus?.title || "無商品資訊",
+          image: cart.product_skus?.products?.main_image ?? "",
+          quantity: cart.quantity ?? 0,
+          products_id: cart.product_skus?.products?.id ?? "",
         };
       });
       state.status = "succeed";

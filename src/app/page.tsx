@@ -1,35 +1,20 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
 import clsx from "clsx";
-import { useState, useEffect } from "react";
-import useFetch from "@/customHook/useFetch";
-import { productRequest } from "@/utils/requstService";
-import { CaretRightIcon, LightbulbFilamentIcon } from "@phosphor-icons/react";
-import ProductCard from "../components/card/ProductCard";
+
 import ExpertCard from "@/components/card/ExpertCard";
 import ArticleCard from "@/components/card/ArticleCard";
 import SwiperHomeHero from "@/components/SwiperHomeHero";
-import productsData from "@/datas/productsData";
+import ProductPreview from "./home/ProductPreview";
+
 import expertTalk from "@/datas/expertTalk";
 import articleData from "@/datas/articleData";
-import axios from "axios";
-export default function Home() {
-  const [isClient, setIsClient] = useState(false);
-  const s1Product = productsData.slice(0, 4);
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setIsClient(true);
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
-  //-- 取得商品列表
-  const {
-    data: productList,
-    isLoading,
-    isError,
-  } = useFetch(productRequest.getAll, { _limit: 4 });
 
+import { productRequest } from "@/lib/requests/productRequest";
+
+export default async function Home() {
+  const productList = await productRequest.getAll(4);
+  console.log(productList);
   return (
     <>
       <section>
@@ -41,20 +26,7 @@ export default function Home() {
         <section className="mb-lg-100 container mb-80">
           <h2 className="mb-lg-48 mb-40 text-center">毛孩好生活特輯</h2>
           <div className="row flex-lg-wrap shadow-container mb-24 flex-nowrap overflow-auto">
-            {isLoading ? (
-              <p className="h5 fs-md-32 text-sd-5 text-center">載入中</p>
-            ) : !isError ? (
-              Array.isArray(productList) &&
-              productList?.map((product) => (
-                <div className="col-lg-3 col-md-6 col-9" key={product.id}>
-                  <ProductCard product={product} />
-                </div>
-              ))
-            ) : (
-              <p className="h5 fs-md-32 text-sd-5 text-center">
-                未讀取到商品資料，請稍後重新整理網頁
-              </p>
-            )}
+            <ProductPreview productList={productList} />
           </div>
           <div className="d-flex justify-content-center">
             <Link
@@ -66,7 +38,15 @@ export default function Home() {
             >
               <span className="fs-lg-20">選購去</span>
               <span className="fs-20 fs-lg-28" style={{ lineHeight: 0 }}>
-                {isClient && <CaretRightIcon />}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="24"
+                  height="24"
+                  fill="#fff"
+                  viewBox="0 0 256 256"
+                >
+                  <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path>
+                </svg>
               </span>
             </Link>
           </div>
@@ -114,7 +94,15 @@ export default function Home() {
                   >
                     <span className="fs-lg-20">看更多新品</span>
                     <span className="fs-20 fs-lg-28" style={{ lineHeight: 0 }}>
-                      {isClient && <CaretRightIcon />}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="#fff"
+                        viewBox="0 0 256 256"
+                      >
+                        <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path>
+                      </svg>
                     </span>
                   </Link>
                 </div>
@@ -165,7 +153,15 @@ export default function Home() {
                   >
                     <span className="fs-lg-20">看更多新品</span>
                     <span className="fs-20 fs-lg-28" style={{ lineHeight: 0 }}>
-                      {isClient && <CaretRightIcon />}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="#fff"
+                        viewBox="0 0 256 256"
+                      >
+                        <path d="M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z"></path>
+                      </svg>
                     </span>
                   </Link>
                 </div>

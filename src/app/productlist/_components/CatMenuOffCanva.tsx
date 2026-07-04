@@ -1,37 +1,44 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { Button, Offcanvas } from "react-bootstrap";
 import clsx from "clsx";
 import CatMenuBase from "./CatMenuBase";
+import { Category, Event, SubCategory, SubEvent, CategoryItem } from "@/types";
 
 // 渲染行動版的分類選單: 按鈕 + offcanvas
 export default function CatMenuOffCanva({
-  catData,
-  categorise,
+  allCategories,
+  categories,
+  subCategories,
+  events,
+  subEvent,
   mainCatPath,
   subCatPath,
   eventPath,
-  tagPath,
+  subEventPath,
 }: {
-  catData: NavData;
-  categorise: CatItem[];
+  allCategories: CategoryItem[];
+  categories: Category[];
+  subCategories: SubCategory[];
+  events: Event[];
+  subEvent: SubEvent[];
   mainCatPath: string;
   subCatPath: string;
   eventPath: string;
-  tagPath: string;
+  subEventPath: string;
 }) {
   // - 控制 offcanvas的開關
   const [listShow, setListShow] = useState(false);
   const handleShow = () => setListShow(true);
   const handleHide = () => setListShow(false);
-  // - 變換按鈕文字: 與分類 / 子分類title同步
-  const displayTitle = useMemo(() => {
-    // -- 決定比對網址path的順序
-    const activePath = tagPath || subCatPath || eventPath || mainCatPath;
-    if (!activePath) return "選擇產品分類";
 
-    return categorise?.find((i) => i.path === activePath)?.title || "產品分類";
-  }, [categorise, mainCatPath, subCatPath, eventPath, tagPath]);
+  // - 變換按鈕文字: 與分類 / 子分類title同步
+
+  const activePath = subEventPath || subCatPath || eventPath || mainCatPath;
+
+  const displayTitle = activePath
+    ? allCategories?.find((i) => i.path === activePath)?.title || "產品分類"
+    : "選擇產品分類";
 
   return (
     <>
@@ -63,11 +70,14 @@ export default function CatMenuOffCanva({
           </Offcanvas.Header>
           <Offcanvas.Body className="p-0">
             <CatMenuBase
-              catData={catData}
-              mainCatPath={mainCatPath}
-              subCatPath={subCatPath}
-              eventPath={eventPath}
-              tagPath={tagPath}
+              categories={categories}
+              subCategories={subCategories}
+              events={events}
+              subEvent={subEvent}
+              mainCatPath={mainCatPath || ""}
+              subCatPath={subCatPath || ""}
+              eventPath={eventPath || ""}
+              subEventPath={subEventPath || ""}
             />
           </Offcanvas.Body>
         </Offcanvas>

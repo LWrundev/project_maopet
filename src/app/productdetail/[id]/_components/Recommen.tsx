@@ -2,23 +2,14 @@
 import clsx from "clsx";
 import { Swiper, SwiperSlide } from "swiper/react";
 import ProductCard from "@/components/card/ProductCard";
-import useFetch from "@/customHook/useFetch";
-import { productRequest } from "@/utils/requstService";
 
-export default function Recommen({ product }: Props) {
-  const {
-    data: recommenList,
-    isLoading,
-    isError,
-  } = useFetch<Product[]>(productRequest.getAll, {
-    _page: 1,
-    _per_page: 4,
-    subCategory: product.subCategory,
-    id_ne: product.id,
-  });
+import { ProductFull } from "@/types";
 
-  console.log(`推薦:`, { recommenList });
-
+export default function Recommen({
+  recommenList,
+}: {
+  recommenList: ProductFull[];
+}) {
   return (
     <>
       <h3
@@ -30,30 +21,20 @@ export default function Recommen({ product }: Props) {
       >
         你可能也想看
       </h3>
-      <div>
-        {isLoading ? (
-          <p className="text-black-6 py-44 text-center">LOADING...</p>
-        ) : isError || recommenList?.length === 0 ? (
-          <p className={clsx("text-black-6 fs-lg-20 py-44 text-center")}>
-            查無符合條件的資料
-          </p>
-        ) : (
-          <Swiper
-            slidesPerView={1.2}
-            spaceBetween={24}
-            breakpoints={{
-              768: { slidesPerView: 2 },
-              992: { slidesPerView: 4 },
-            }}
-          >
-            {recommenList?.map((list: Product) => (
-              <SwiperSlide key={list.id} className="pb-8">
-                <ProductCard product={list} />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        )}
-      </div>
+      <Swiper
+        slidesPerView={1.2}
+        spaceBetween={24}
+        breakpoints={{
+          768: { slidesPerView: 2 },
+          992: { slidesPerView: 4 },
+        }}
+      >
+        {recommenList?.map((list) => (
+          <SwiperSlide key={list.id} className="pb-8">
+            <ProductCard product={list} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </>
   );
 }
