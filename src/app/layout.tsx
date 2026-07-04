@@ -6,7 +6,7 @@ import BootstrapClient from "./BootstrapClient";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-import CartSync from "@/store/CartSync";
+import CartSync from "@/components/providers/CartSync";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -19,10 +19,39 @@ const geistMono = Geist_Mono({
 });
 // 這是 Next.js 管理 SEO 和 RWD 的地方
 export const metadata: Metadata = {
-  title: "毛適家",
-  description: "為毛孩的舒適生活鋪路",
+  title: {
+    default: "毛適家",
+    template: "%s｜毛適家",
+  },
+  description:
+    "歐洲知名品牌 MEMEHA LAB 臺灣唯一授權。為毛孩的舒適生活鋪路，專賣各式寵物用品：貓狗飼料、寵物食品、寵物玩具、寵物衣物",
+  keywords: [
+    "寵物",
+    "毛孩",
+    "貓",
+    "狗",
+    "寵物用品",
+    "飼料",
+    "寵物玩具",
+    "貓跳台",
+    "貓條",
+    "肉泥",
+    "狗骨頭",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    title: "毛適家－最為毛寵著想的寵物平台",
+    description: "專門售賣寵物用品的電商平台",
+    siteName: "毛適家",
+    locale: "zh-TW",
+    type: "website",
+  },
   icons: {
     icon: "/favicon.svg",
+    apple: "/favicon.svg",
   },
 };
 

@@ -119,7 +119,7 @@ export default function Navbar() {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/product"
+                  href="/productlist"
                   className="nav-link p-lg-0 fs-20 text-center"
                 >
                   商品分類
@@ -127,7 +127,7 @@ export default function Navbar() {
               </li>
               <li className="nav-item">
                 <Link
-                  href="/product"
+                  href="/productlist"
                   className="nav-link p-lg-0 fs-20 text-center"
                 >
                   商品分類

@@ -4,7 +4,8 @@ import { Tab, Tabs } from "react-bootstrap";
 import TabItemF from "./TabItemF";
 import TabItemS from "./TabItemS";
 import TabItemT from "./TabItemT";
-export default function ProductTabbed({ product }: Props) {
+import { ProductDetail } from "@/types";
+export default function ProductTabbed({ product }: { product: ProductDetail }) {
   return (
     <>
       <div

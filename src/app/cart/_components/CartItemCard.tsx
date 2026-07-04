@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TrashIcon } from "@phosphor-icons/react";
 import { QtyUpdate } from "./QtyUpdate";
+import { CartRedux } from "@/types";
 
 //-- 購物車商品用的卡片，可選擇單純展示清單，不添加更改內容的功能(action)
 
@@ -22,7 +23,16 @@ export default function CartItemCard({
   showAction = true,
   showLink = true,
 }: TypeCartItem) {
-  const { id, title, price, image, weight, quantity, petProductsId } = item;
+  const {
+    id,
+    product_title,
+    title,
+    price,
+    image,
+    weight,
+    quantity,
+    products_id,
+  } = item;
   return (
     <>
       <div className="card position-relative border-0 p-12">
@@ -46,7 +56,7 @@ export default function CartItemCard({
             <div className="ratio ratio-1x1">
               <Image
                 src={image}
-                alt={title}
+                alt={`${product_title} - ${title}`}
                 width={120}
                 height={120}
                 className="object-fit-cover"
@@ -57,10 +67,10 @@ export default function CartItemCard({
             <div className="card-body p-0">
               {showLink ? (
                 <Link
-                  href={`/productdetail/${petProductsId}`}
+                  href={`/productdetail/${products_id}`}
                   className={clsx("fs-16 fs-lg-20 fw-bold text-pm-4")}
                 >
-                  {title}
+                  {product_title}
                 </Link>
               ) : (
                 <p className={clsx("fs-16 fs-lg-20 fw-bold text-pm-4")}>
@@ -71,7 +81,7 @@ export default function CartItemCard({
               <div className="d-lg-flex gap-24">
                 <p className="m-0">
                   規格：
-                  <span>{weight}</span>
+                  <span>{title}</span>
                 </p>
                 <p className="text-black-7 m-0">
                   單價：$ <span>{price}</span>

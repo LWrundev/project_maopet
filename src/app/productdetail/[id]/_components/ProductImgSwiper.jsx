@@ -1,3 +1,4 @@
+"use client";
 import { useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Thumbs, EffectFade } from "swiper/modules";
@@ -10,7 +11,7 @@ import Image from "next/image";
 export default function ProductImgSwiper({ product }) {
   const [thumb, setThumb] = useState(null);
 
-  const imageArr = [product.mainImage, ...product.subImages];
+  const imageArr = [product.main_image, ...product.sub_images];
   console.log("imageArr", imageArr);
 
   return (

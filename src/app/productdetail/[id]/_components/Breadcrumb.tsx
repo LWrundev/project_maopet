@@ -2,8 +2,12 @@
 import Link from "next/link";
 
 import { PawPrintIcon } from "@phosphor-icons/react";
+import { ProductDetail } from "@/types";
 
-export default function Breadcrumb({ product, mainCat, subCat }: Props) {
+export default function Breadcrumb({ product }: { product: ProductDetail }) {
+  const mainCat = product.categories;
+  const subCat = product.sub_categories;
+
   return (
     <nav aria-label="breadcrumb" className="mb-lg-40 mb-28">
       <ol className="breadcrumb">

@@ -3,9 +3,13 @@ import clsx from "clsx";
 import { PlusIcon, MinusIcon } from "@phosphor-icons/react";
 import { useState } from "react";
 import { useAddToCart } from "@/customHook/useAddToCart";
+import { ProductDetail } from "@/types";
 
-export default function SelectArea({ product }: Props) {
-  const [selectedSku, setSelectedSku] = useState(product.skus[0]);
+export default function SelectArea({ product }: { product: ProductDetail }) {
+  // - 依price 整理 product的順序，確保列表是由小到大排列
+  const sortSkus = [...product.product_skus].sort((a, b) => a.price - b.price);
+
+  const [selectedSku, setSelectedSku] = useState(sortSkus[0]);
   const [qty, setQty] = useState(1);
 
   // + / - 按鈕
@@ -43,7 +47,7 @@ export default function SelectArea({ product }: Props) {
         <p className={clsx("fs-16 text-pm-4 fw-bold", "mb-12")}>規格</p>
         <ul className={clsx("d-flex flex-column list-unstyled gap-12")}>
           {/* {選擇規格} */}
-          {product.skus.map((sku) => (
+          {sortSkus.map((sku) => (
             <li key={sku.id}>
               <button
                 type="button"
@@ -57,7 +61,7 @@ export default function SelectArea({ product }: Props) {
                   setQty(1);
                 }}
               >
-                {sku.weight}
+                {sku.title}
               </button>
             </li>
           ))}

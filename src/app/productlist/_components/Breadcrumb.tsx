@@ -4,20 +4,20 @@ import Link from "next/link";
 import { useMemo } from "react";
 
 import { PawPrintIcon } from "@phosphor-icons/react";
+import { CategoryItem } from "@/types";
 
 export default function Breadcrumb({
   mainCatPath,
   categorise,
   subCatPath,
   eventPath,
-  tagPath,
+  subEventPath,
 }: {
-  catData: NavData;
-  categorise: CatItem[];
+  categorise: CategoryItem[];
   mainCatPath: string;
   subCatPath: string;
   eventPath: string;
-  tagPath: string;
+  subEventPath: string;
 }) {
   // - 🎯 找出第二層類別
   const mainInfo = useMemo(() => {
@@ -35,7 +35,7 @@ export default function Breadcrumb({
 
   // - 🎯 找出第三層類別
   const subInfo = useMemo(() => {
-    const path = tagPath || subCatPath;
+    const path = subEventPath || subCatPath;
     if (!path) return null;
 
     const target = categorise?.find((sub) => sub.path === path);
@@ -43,9 +43,9 @@ export default function Breadcrumb({
     return {
       title: target?.title || "",
       path: path,
-      urlKey: tagPath ? "tag" : "subcategory",
+      urlKey: subEventPath ? "tag" : "subcategory",
     };
-  }, [categorise, subCatPath, tagPath]);
+  }, [categorise, subCatPath, subEventPath]);
 
   return (
     <nav aria-label="breadcrumb" className="mb-lg-40 mb-28">

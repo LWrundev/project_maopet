@@ -2,7 +2,11 @@
 
 import clsx from "clsx";
 import { ListStarIcon } from "@phosphor-icons/react";
-export default function TabItemT({ product }: Props) {
+import { ProductDetail, ProductSpec } from "@/types";
+export default function TabItemT({ product }: { product: ProductDetail }) {
+  //- 為spec 進行型別斷言
+  const spec = product.spec as ProductSpec;
+
   return (
     <>
       <div className="d-flex align-items-center mb-lg-24 mb-12">
@@ -13,19 +17,19 @@ export default function TabItemT({ product }: Props) {
         <tbody>
           <tr className="d-flex flex-column flex-lg-row">
             <th>適用對象</th>
-            <td>{product.spec.applicable}</td>
+            <td>{spec?.applicable}</td>
           </tr>
           <tr className="d-flex flex-column flex-lg-row">
             <th>包裝參考體積</th>
-            <td>{product.spec.packagingSize}</td>
+            <td>{spec?.packagingSize}</td>
           </tr>
           <tr className="d-flex flex-column flex-lg-row">
             <th>產地</th>
-            <td>{product.spec.origin}</td>
+            <td>{spec?.origin}</td>
           </tr>
           <tr className="d-flex flex-column flex-lg-row">
             <th>保固／有效期限</th>
-            <td>{product.spec.validityPeriod}</td>
+            <td>{spec?.validityPeriod}</td>
           </tr>
         </tbody>
       </table>

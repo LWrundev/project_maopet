@@ -2,17 +2,17 @@
 import clsx from "clsx";
 import Link from "next/link";
 import ProductCard from "@/components/card/ProductCard";
+import { ProductFull } from "@/types";
 
 //- 渲染商品卡片
 export default function ProductListLayout({
   productData,
   currentPage,
-  totalData,
 }: {
-  productData: Product[];
+  productData: ProductFull[];
   currentPage: number;
-  totalData: number;
 }) {
+  const totalData = productData.length;
   return (
     <>
       {
@@ -34,7 +34,7 @@ export default function ProductListLayout({
         共<span className="fw-bold mx-4">{totalData}</span>項商品
       </p>
       <div className="row gy-24">
-        {totalData < 0 && (
+        {totalData <= 0 && (
           <div className="col">
             <p
               className={clsx(
