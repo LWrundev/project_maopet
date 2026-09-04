@@ -5,8 +5,10 @@ import "../styles/all.scss";
 import BootstrapClient from "./BootstrapClient";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import FavListBtn from "@/components/layout/Favorite/FavListBtn";
 
 import CartSync from "@/components/providers/CartSync";
+import FavListSync from "@/components/providers/FavListSync";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -69,7 +71,10 @@ export default function RootLayout({
         <BootstrapClient />
         <StoreProvider>
           <CartSync />
+          <FavListSync />
+          <FavListBtn />
           <Navbar />
+
           {children}
           <Footer />
         </StoreProvider>
