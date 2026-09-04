@@ -12,7 +12,6 @@ export default function ProductImgSwiper({ product }) {
   const [thumb, setThumb] = useState(null);
 
   const imageArr = [product.main_image, ...product.sub_images];
-  console.log("imageArr", imageArr);
 
   return (
     <>

@@ -1,5 +1,5 @@
 import { createSupabaseServer } from "@/lib/supabase/server";
-import type { ProductFull, ProductDetail } from "@/types";
+import type { ProductFull, ProductDetail, Product } from "@/types";
 
 export const productRequest = {
   //-- ✅依條件篩選資料：筆數，無參數則為取全部
@@ -16,9 +16,10 @@ export const productRequest = {
 
     const { data, error } = await query;
 
-    console.log("error:", error);
-
-    if (error) throw error;
+    if (error)
+      throw new Error(
+        `[productRequest.getAll]: ${error.message} (Code: ${error.code})`,
+      );
     return data ?? [];
   },
 
@@ -45,7 +46,10 @@ export const productRequest = {
         )
         .eq("product_event_join.event_id", options.event_id);
 
-      if (error) throw error;
+      if (error)
+        throw new Error(
+          `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
+        );
       return { data: data ?? [], total: count ?? 0 };
     }
 
@@ -75,8 +79,10 @@ export const productRequest = {
     }
 
     const { data, error, count } = await query;
-    console.log("sub_event error:", error);
-    if (error) throw error;
+    if (error)
+      throw new Error(
+        `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
+      );
 
     return { data: data ?? [], total: count ?? 0 }; //加入?? 防呆條件
   },
@@ -92,7 +98,10 @@ export const productRequest = {
       })
       .limit(limit);
 
-    if (error) throw error;
+    if (error)
+      throw new Error(
+        `[productRequest.getGrate]: ${error.message} (Code: ${error.code})`,
+      );
 
     // 計算每個商品 sold_count的總量，並作排序
     const sort = (data ?? [])
@@ -123,7 +132,10 @@ export const productRequest = {
       .order("created_at", { ascending: false }) // 最新的排前面
       .limit(limit);
 
-    if (error) throw error;
+    if (error)
+      throw new Error(
+        `[productRequest.getNew]: ${error.message} (Code: ${error.code})`,
+      );
     return { data: data ?? [], total: count ?? 0 };
   },
   // ✅抓對應ID的單筆資料
@@ -137,8 +149,10 @@ export const productRequest = {
       )
       .eq("id", id)
       .single(); // ←回傳單筆物件而不是陣列
-    console.log("getOne error:", error);
-    if (error) throw error;
+    if (error)
+      throw new Error(
+        `[productRequest.getOne]: ${error.message} (Code: ${error.code})`,
+      );
 
     return data;
   },
@@ -150,12 +164,13 @@ export const productRequest = {
     const supabase = await createSupabaseServer();
     const { data, error } = await supabase
       .from("products")
-      .select("*")
+      .select("*, tags(label), product_skus(price)")
       .eq("sub_category_id", subCat)
       .limit(limit);
-    console.log("sub_event error:", error);
-    if (error) throw error;
-
+    if (error)
+      throw new Error(
+        `[productRequest.getRecommen]: ${error.message} (Code: ${error.code})`,
+      );
     return data;
   },
 };

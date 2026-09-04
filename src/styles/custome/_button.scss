@@ -132,3 +132,54 @@
     border-width: 2px;
   }
 }
+
+.btn-fav {
+  @extend %btn-reset;
+
+  position: relative;
+  transition: 0.6s ease-in;
+
+  svg {
+    display: inline-block;
+    transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+
+  // 點擊瞬間套用的彈簧動畫
+  &.is-bouncing svg {
+    animation: fav-jelly 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+
+  &:hover {
+    background-color: rgba($secondary-2, 0.75) !important;
+
+    svg {
+      transform: scale(1, 0.95);
+    }
+  }
+}
+
+@keyframes fav-jelly {
+  0% {
+    transform: scale(1, 1);
+  }
+
+  15% {
+    transform: scale(0.75, 1.25);
+  } // 壓扁
+  35% {
+    transform: scale(1.25, 0.8);
+  } // 反彈過衝(左右變寬)
+  55% {
+    transform: scale(0.9, 1.1);
+  } // 回彈修正
+  75% {
+    transform: scale(1.08, 0.95);
+  } // 微幅震盪
+  90% {
+    transform: scale(0.97, 1.02);
+  }
+
+  100% {
+    transform: scale(1, 1);
+  }
+}

@@ -1,3 +1,5 @@
+// - 自訂hook：將 redux型別綁進 useDispatch & useSelector
+
 import { useDispatch, useSelector } from "react-redux";
 import type { RootState, AppDispatch } from "@/store";
 

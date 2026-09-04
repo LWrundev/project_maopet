@@ -10,8 +10,11 @@ export default function Recommen({
 }: {
   recommenList: ProductFull[];
 }) {
+  // - 如果沒有推薦商品，就直接不渲染這個區塊
+  if (!recommenList || recommenList.length === 0) return null;
+
   return (
-    <>
+    <section className="py-lg-32 container py-16">
       <h3
         className={clsx(
           "text-center",
@@ -35,6 +38,6 @@ export default function Recommen({
           </SwiperSlide>
         ))}
       </Swiper>
-    </>
+    </section>
   );
 }
