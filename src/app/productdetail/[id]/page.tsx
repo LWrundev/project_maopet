@@ -8,8 +8,9 @@ import ProductImgSwiper from "./_components/ProductImgSwiper";
 import SelectArea from "./_components/SelectArea";
 import ProductTabbed from "./_components/ProductTabbed";
 import Recommen from "./_components/Recommen";
-import { HeartStraightIcon } from "@phosphor-icons/react";
-import { title } from "process";
+
+import FavBtn from "../../../components/button/FavBtn";
+import { ProductFull } from "@/types";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -39,12 +40,13 @@ export default async function ProductDetailPage({ params }: PageProps) {
   const { id } = await params;
   const product = await productRequest.getOne(id);
   // -- 抓取"推薦商品"
-  const recommenList = await productRequest.getRecommen(
-    product.sub_category_id,
-    4,
-  );
-  console.log(product);
-  console.log(recommenList);
+  let recommenList: ProductFull[] = [];
+  try {
+    recommenList = await productRequest.getRecommen(product.sub_category_id, 4);
+  } catch (error) {
+    console.error("[ProductDetailPage] 推薦商品載入失敗:", error);
+    recommenList = [];
+  }
 
   return (
     <>
@@ -76,19 +78,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
                   >
                     {product?.title}
                   </h1>
-                  <button type="button" className="btn btn-icon">
-                    {/* <HeartStraightIcon className="fs-24 fs-lg-40" /> */}
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      width="32"
-                      height="32"
-                      fill="#000"
-                      viewBox="0 0 256 256"
-                      className="fs-24 fs-lg-40"
-                    >
-                      <path d="M223,57a58.07,58.07,0,0,0-81.92-.1L128,69.05,114.91,56.86A58,58,0,0,0,33,139l89.35,90.66a8,8,0,0,0,11.4,0L223,139a58,58,0,0,0,0-82Zm-11.35,70.76L128,212.6,44.3,127.68a42,42,0,0,1,59.4-59.4l.2.2,18.65,17.35a8,8,0,0,0,10.9,0L152.1,68.48l.2-.2a42,42,0,1,1,59.36,59.44Z"></path>
-                    </svg>
-                  </button>
+                  <FavBtn productId={id} iconColor="text-pm-4" />
                 </div>
                 {product?.product_sub_event_join.length != 0 && (
                   <div className="d-flex gap-12">
@@ -114,9 +104,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
         <section className="rounded-5 container">
           {product && <ProductTabbed product={product} />}
         </section>
-        <section className="py-lg-32 container py-16">
-          {product && <Recommen recommenList={recommenList} />}
-        </section>
+        {product && <Recommen recommenList={recommenList} />}
       </main>
     </>
   );

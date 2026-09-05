@@ -85,3 +85,9 @@ export type CartRedux = {
 const orderListQuery = supabase.from("orders").select("*,order_items(*)");
 
 export type OrderList = QueryData<typeof orderListQuery>[number];
+
+// - 我的最愛 -
+
+export type FavType = {
+  items: string[];
+};

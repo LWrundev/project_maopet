@@ -4,11 +4,15 @@ import Link from "next/link";
 import clsx from "clsx";
 import { ShoppingCartIcon, HeartStraightIcon } from "@phosphor-icons/react";
 import { ProductFull } from "@/types/index";
+import { useFav } from "@/customHook/useFav";
+import FavBtn from "../button/FavBtn";
 
 export default function ProductCard({ product }: { product: ProductFull }) {
   const skuPrices = product.product_skus?.map((sku) => sku.price) || [];
   const price = skuPrices.length > 0 ? Math.min(...skuPrices) : 999999;
 
+  // - 我的最愛 判斷
+  const { isFav, toggleFav } = useFav(product.id);
   return (
     <>
       <div
@@ -29,19 +33,12 @@ export default function ProductCard({ product }: { product: ProductFull }) {
             {product.tags.label}
           </div>
         )}
+        <FavBtn
+          productId={product.id}
+          iconColor="text-pm-5"
+          className="position-absolute bg-opacity-50 end-0 z-3 m-20 bg-white"
+        />
 
-        <button
-          type="button"
-          className={clsx(
-            "position-absolute",
-            "end-0 z-3 m-20",
-            "btn p-lg-8 p-12",
-            "bg-opacity-50 bg-white",
-            "rounded-circle",
-          )}
-        >
-          <HeartStraightIcon size={32} className={clsx("fs-24 fs-lg-32")} />
-        </button>
         <div className="card-body p-12">
           <div className="ratio ratio-1x1 rounded-3 mb-8 overflow-hidden">
             <Image

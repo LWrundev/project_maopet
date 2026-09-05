@@ -14,7 +14,6 @@ import { productRequest } from "@/lib/requests/productRequest";
 
 export default async function Home() {
   const productList = await productRequest.getAll(4);
-  console.log(productList);
   return (
     <>
       <section>

@@ -9,6 +9,8 @@ import {
   ListIcon,
   XIcon,
 } from "@phosphor-icons/react";
+import HoverDropdown from "../dropdown/HoverDropdown";
+import CartPreview from "./CartPreview";
 export default function Navbar() {
   const [isClient, setIsClient] = useState(false);
 
@@ -140,12 +142,15 @@ export default function Navbar() {
                 "gap-lg-24 gap-xl-48 gap-48",
               )}
             >
-              {isClient && (
-                <Link href="/cart" className="btn nav-icon d-none d-lg-block">
-                  <ShoppingCartIcon className="fs-24" />
-                </Link>
-              )}
-              <div
+              <HoverDropdown
+                title={<ShoppingCartIcon className="fs-24" />}
+                link={"/cart"}
+                titleStyle="btn nav-icon d-none d-lg-block"
+                style="d-none d-lg-block"
+              >
+                <CartPreview></CartPreview>
+              </HoverDropdown>
+              {/* <div
                 className={clsx(
                   "d-flex flex-column flex-lg-row",
                   "align-items-center",
@@ -178,7 +183,7 @@ export default function Navbar() {
                 >
                   登出
                 </button>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>
