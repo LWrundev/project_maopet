@@ -102,7 +102,7 @@ export default async function ProductList({
     ...events,
     ...subEvents,
   ];
-  console.log("allCategories", allCategories);
+
   // -- 找出對應path的分類物件
   const activeMainCat = allCategories.find((cat) => cat.path === mainCatPath);
   const activeSubCat = allCategories.find((sub) => sub.path === subCatPath);

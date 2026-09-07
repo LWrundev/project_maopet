@@ -7,14 +7,14 @@ import Link from "next/link";
 export default function CartPreview() {
   const cartData = useAppSelector((state) => state.cart.items);
 
-  console.log(cartData);
   return (
     <>
       <section>
         {cartData.map((cart) => {
           return (
-            <>
+            
               <div
+                key={cart.id}
                 className={clsx(
                   "card hover-bg-sd2 bg-pm-1 bg-opacity-75",
                   "rounded-0 border-0",
@@ -46,7 +46,7 @@ export default function CartPreview() {
                   </div>
                 </div>
               </div>
-            </>
+            
           );
         })}
       </section>
