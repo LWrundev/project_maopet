@@ -44,7 +44,7 @@ export default async function ProductDetailPage({ params }: PageProps) {
   try {
     recommenList = await productRequest.getRecommen(product.sub_category_id, 4);
   } catch (error) {
-    console.error("[ProductDetailPage] 推薦商品載入失敗:", error);
+    // console.error("[ProductDetailPage] 推薦商品載入失敗:", error);
     recommenList = [];
   }
 

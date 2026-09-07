@@ -7,9 +7,6 @@ export default function ProductDetailError({
   error: Error & { digest?: string };
   reset: () => void;
 }) {
-  console.log("⭐", error.message);
-  console.log("🦕", error.stack);
-  console.log("🐟", error.digest);
   return (
     <>
       <main className="py-lg-36 py-24">

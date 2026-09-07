@@ -6,7 +6,6 @@ export const eventRequest = {
     const supabase = await createSupabaseServer();
     const { data, error } = await supabase.from("events").select("*");
     if (error) throw error;
-    console.log("sub_event error:", error);
     return data;
   },
 };

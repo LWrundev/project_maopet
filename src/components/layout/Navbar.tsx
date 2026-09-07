@@ -41,7 +41,7 @@ export default function Navbar() {
         )}
       >
         <div className="container-fluid">
-          <Link href="/">
+          <Link href="/" className="me-md-20">
             <Image
               src="/images/icon/Logo-petshop.svg"
               alt="logo"
@@ -100,7 +100,8 @@ export default function Navbar() {
                   type="search"
                   name="search"
                   id="search"
-                  className="form-control bg-sd-1 border-0"
+                  autoComplete="off"
+                  className="header-search-bar form-control bg-sd-1 border-0"
                 />
               </form>
             </div>

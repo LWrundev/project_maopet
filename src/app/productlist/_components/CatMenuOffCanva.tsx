@@ -11,7 +11,7 @@ export default function CatMenuOffCanva({
   categories,
   subCategories,
   events,
-  subEvent,
+  subEvents,
   mainCatPath,
   subCatPath,
   eventPath,
@@ -21,7 +21,7 @@ export default function CatMenuOffCanva({
   categories: Category[];
   subCategories: SubCategory[];
   events: Event[];
-  subEvent: SubEvent[];
+  subEvents: SubEvent[];
   mainCatPath: string;
   subCatPath: string;
   eventPath: string;
@@ -73,7 +73,7 @@ export default function CatMenuOffCanva({
               categories={categories}
               subCategories={subCategories}
               events={events}
-              subEvent={subEvent}
+              subEvents={subEvents}
               mainCatPath={mainCatPath || ""}
               subCatPath={subCatPath || ""}
               eventPath={eventPath || ""}
