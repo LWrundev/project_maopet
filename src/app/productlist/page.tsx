@@ -13,7 +13,14 @@ import CatMenuOffCanva from "./_components/CatMenuOffCanva";
 import Breadcrumb from "./_components/Breadcrumb";
 import ProductListLayout from "./_components/ProductListLayout";
 import ProductPagination from "./_components/Pagination";
-import { CategoryItem, ProductFull } from "@/types";
+import {
+  Category,
+  CategoryItem,
+  Event,
+  ProductFull,
+  SubCategory,
+  SubEvent,
+} from "@/types";
 
 //-網址參數的型別
 interface TypeSearchParams {
@@ -86,10 +93,10 @@ export default async function ProductList({
   const currentPage = Math.max(1, Number(page)); //當前是在瀏覽第幾頁，至少是1
 
   // - 🎯GET - 分類表
-  let categories: CategoryItem[] = [];
-  let subCategories: CategoryItem[] = [];
-  let events: CategoryItem[] = [];
-  let subEvents: CategoryItem[] = [];
+  let categories: Category[] = [];
+  let subCategories: SubCategory[] = [];
+  let events: Event[] = [];
+  let subEvents: SubEvent[] = [];
 
   try {
     [categories, subCategories, events, subEvents] = await Promise.all([
@@ -198,7 +205,7 @@ export default async function ProductList({
           categories={categories}
           subCategories={subCategories}
           events={events}
-          subEvent={subEvents}
+          subEvents={subEvents}
           mainCatPath={mainCatPath || ""}
           subCatPath={subCatPath || ""}
           eventPath={eventPath || ""}
@@ -222,7 +229,7 @@ export default async function ProductList({
                   categories={categories}
                   subCategories={subCategories}
                   events={events}
-                  subEvent={subEvents}
+                  subEvents={subEvents}
                   mainCatPath={mainCatPath || ""}
                   subCatPath={subCatPath || ""}
                   eventPath={eventPath || ""}

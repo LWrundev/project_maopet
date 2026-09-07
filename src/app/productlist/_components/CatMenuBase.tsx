@@ -11,7 +11,7 @@ export default function catMenuBase({
   categories,
   subCategories,
   events,
-  subEvent,
+  subEvents,
   mainCatPath,
   subCatPath,
   eventPath,
@@ -20,7 +20,7 @@ export default function catMenuBase({
   categories: Category[];
   subCategories: SubCategory[];
   events: Event[];
-  subEvent: SubEvent[];
+  subEvents: SubEvent[];
   mainCatPath: string;
   subCatPath: string;
   eventPath: string;
@@ -37,7 +37,7 @@ export default function catMenuBase({
   // -- 活動 + 子活動
   const eventsFull = events.map((e) => ({
     ...e,
-    subItems: subEvent.filter((sub) => sub.parent_id === e.id),
+    subItems: subEvents.filter((sub) => sub.parent_id === e.id),
   }));
 
   return (
