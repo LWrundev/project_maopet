@@ -28,13 +28,11 @@ export default function FavListBtn() {
         const favData = await productClientRequest.getByIds(favIds);
         setFavData(favData);
       } catch (error) {
-        console.log(error);
       }
     };
     getFav();
   }, [favIds]);
 
-  console.log(favData);
 
   return (
     <>
@@ -111,7 +109,7 @@ export default function FavListBtn() {
             onClick={handleModalHide}
             className={clsx("btn btn-main", "w-100")}
           >
-            close
+            關閉
           </button>
         </Modal.Body>
       </Modal>

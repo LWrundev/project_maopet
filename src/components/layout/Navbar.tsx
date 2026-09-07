@@ -95,7 +95,7 @@ export default function Navbar() {
               )}
             >
               {isClient && <MagnifyingGlassIcon size={32} className="me-12" />}
-              <form action="" className="">
+              <form action="" className="w-100">
                 <input
                   type="search"
                   name="search"
@@ -111,22 +111,6 @@ export default function Navbar() {
                 "gap-lg-4 gap-xl-16 gap-20",
               )}
             >
-              <li className="nav-item">
-                <Link
-                  href="/productlist"
-                  className="nav-link p-lg-0 fs-20 text-center"
-                >
-                  商品分類
-                </Link>
-              </li>
-              <li className="nav-item">
-                <Link
-                  href="/productlist"
-                  className="nav-link p-lg-0 fs-20 text-center"
-                >
-                  商品分類
-                </Link>
-              </li>
               <li className="nav-item">
                 <Link
                   href="/productlist"
