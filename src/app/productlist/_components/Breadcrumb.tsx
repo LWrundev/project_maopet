@@ -25,7 +25,7 @@ export default function Breadcrumb({
     if (!path) return null;
 
     const target = categorise?.find((cat) => cat.path === path);
-    console.log("1️⃣1️⃣1️⃣", target);
+    // console.log("1️⃣1️⃣1️⃣", target);
     return {
       title: target?.title || "所有🐱商品",
       path: path,

@@ -1,3 +1,4 @@
+// 🪂 負責 catMenuBase - 分類按鈕列表的渲染 <li>
 "use client";
 import { Accordion } from "react-bootstrap";
 import clsx from "clsx";
@@ -6,8 +7,6 @@ import CustomAccToggle from "./CustomAccToggle";
 import { iconMap } from "@/utils/listIconMap";
 import { CategoryItem } from "@/types";
 
-// 🪂 負責 catMenuBase - 分類按鈕列表的渲染 <li>
-//
 export default function MenuItem({
   title,
   path,

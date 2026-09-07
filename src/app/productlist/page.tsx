@@ -86,12 +86,22 @@ export default async function ProductList({
   const currentPage = Math.max(1, Number(page)); //當前是在瀏覽第幾頁，至少是1
 
   // - 🎯GET - 分類表
-  const [categories, subCategories, events, subEvents] = await Promise.all([
-    categoryRequest.getAll(),
-    subCategoryRequest.getAll(),
-    eventRequest.getAll(),
-    subEventRequest.getAll(),
-  ]);
+  let categories: CategoryItem[] = [];
+  let subCategories: CategoryItem[] = [];
+  let events: CategoryItem[] = [];
+  let subEvents: CategoryItem[] = [];
+
+  try {
+    [categories, subCategories, events, subEvents] = await Promise.all([
+      categoryRequest.getAll(),
+      subCategoryRequest.getAll(),
+      eventRequest.getAll(),
+      subEventRequest.getAll(),
+    ]);
+  } catch (error) {
+    console.error("分類表載入失敗:", error);
+  }
+
   // const navData: NavData = await categoryRequest.getAll();
 
   // - 網址參數用的是分類表的key -> path，要轉換成id 才能搜尋商品資料

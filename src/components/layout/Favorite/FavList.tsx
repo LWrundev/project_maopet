@@ -7,6 +7,6 @@ import { selectFavIds } from "@/slices/favSlice";
 
 export default function FavList() {
   const favIds = useAppSelector(selectFavIds);
-  console.log(favIds);
+  // console.log(favIds);
   return <>asdsad</>;
 }

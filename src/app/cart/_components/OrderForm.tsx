@@ -77,7 +77,7 @@ export default function OrderForm() {
       onClearCart();
       setShowModal(false);
     } catch (error) {
-      console.log("😭", error);
+      // console.log("😭", error);
     } finally {
       setIsFinalSubmitting(false);
     }

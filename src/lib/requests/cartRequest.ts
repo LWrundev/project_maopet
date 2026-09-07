@@ -57,7 +57,7 @@ export const cartRequest = {
       .from("carts")
       .delete()
       .not("id", "is", null);
-    console.log(error);
+
     if (error) throw error;
   },
 };

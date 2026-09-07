@@ -12,5 +12,5 @@ export const metadata = {
 export default async function order() {
   const orderData = await orderRequest.getAll();
 
-  console.log(orderData);
+  // console.log(orderData);
 }
