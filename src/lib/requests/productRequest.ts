@@ -53,6 +53,22 @@ export const productRequest = {
       return { data: data ?? [], total: count ?? 0 };
     }
 
+    // -- ❕sub_event_id 也要特別處理
+    if (options!.sub_event_id) {
+      const { data, error, count } = await supabase
+        .from("products")
+        .select(
+          "*,product_sub_event_join!inner(sub_event_id),tags(label),product_skus(price,sold_count)",
+          { count: "exact" },
+        )
+        .eq("product_sub_event_join.sub_event_id", options?.sub_event_id);
+      if (error)
+        throw new Error(
+          `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
+        );
+      return { data: data ?? [], total: count ?? 0 };
+    }
+
     // -- 根據不同參數給 request 加條件
     let query = supabase
       .from("products")
