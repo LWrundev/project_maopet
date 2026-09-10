@@ -1,5 +1,5 @@
 import { createSupabaseServer } from "@/lib/supabase/server";
-import type { ProductFull, ProductDetail, Product } from "@/types";
+import type { ProductFull, ProductDetail } from "@/types";
 
 export const productRequest = {
   //-- ✅依條件篩選資料：筆數，無參數則為取全部

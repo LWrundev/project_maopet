@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react";
 import HoverDropdown from "../dropdown/HoverDropdown";
 import CartPreview from "./CartPreview";
+import SearchBar from "../form/SearchBar";
 export default function Navbar() {
   const [isClient, setIsClient] = useState(false);
 
@@ -94,16 +95,8 @@ export default function Navbar() {
                 "p-lg-12 mb-lg-0 mb-24 p-8",
               )}
             >
-              {isClient && <MagnifyingGlassIcon size={32} className="me-12" />}
-              <form action="" className="w-100">
-                <input
-                  type="search"
-                  name="search"
-                  id="search"
-                  autoComplete="off"
-                  className="header-search-bar form-control bg-sd-1 border-0"
-                />
-              </form>
+              <MagnifyingGlassIcon size={32} className="me-12" />
+              <SearchBar />
             </div>
             <ul
               className={clsx(

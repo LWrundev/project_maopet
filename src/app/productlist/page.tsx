@@ -29,7 +29,7 @@ interface TypeSearchParams {
   event?: string;
   subevent?: string;
   tag?: string;
-  sort?: string;
+  keyword?: string;
   page?: string;
 }
 
@@ -86,10 +86,10 @@ export default async function ProductList({
     subcategory: subCatPath,
     event: eventPath,
     subevent: subEventPath,
-    sort,
+    keyword,
     page = "1",
   } = await searchParams;
-  const limit = 2; //每頁最多顯示幾筆資料
+  const limit = 6; //每頁最多顯示幾筆資料
   const currentPage = Math.max(1, Number(page)); //當前是在瀏覽第幾頁，至少是1
 
   // - 🎯GET - 分類表
@@ -129,34 +129,43 @@ export default async function ProductList({
   // - 🎯GET - 商品資料
   //    依照優先度，代入請求的條件。
   //    多層比對，確認網址與資料庫都有一樣的path值。
-  //       傳統寫法(如果category有值，就傳給mainCategory)：
+  //       -傳統寫法(如果category有值，就傳給mainCategory)：
   //         if (category) {params.mainCategory = category;}
-  //       精簡寫法：使用邏輯子+展開子，
+  //       -精簡寫法：使用邏輯子+展開子，
   //         在 進行 && 判斷後，ture 回傳物件，false 回傳false / undefined
   //               展開子遇到物件會自動把資料提出，但遇到false就會自動忽略此項
   //----------------------------------------------------------------------
 
-  let getProducts: { data: ProductFull[]; total: number };
-
-  if (eventPath === "grate") {
-    getProducts = await productRequest.getGrate(5);
-  } else if (eventPath === "new") {
-    getProducts = await productRequest.getNew(5);
-  } else {
-    // -- 優先順序：一般次分類、活動次分類 > 主分類、主活動
-    getProducts = await productRequest.getList({
-      ...(subCatPath &&
-        activeSubCat && { sub_category_id: activeSubCat.id.toString() }),
-      ...(!subCatPath &&
-        activeMainCat && { category_id: activeMainCat.id.toString() }),
-      ...(subEventPath &&
-        activeSubEvent && { sub_event_id: activeSubEvent.id.toString() }),
-      ...(!subEventPath &&
-        activeEvent && { event_id: activeEvent.id.toString() }),
-      page: currentPage,
-      pageSize: limit,
-    });
+  let getProducts: { data: ProductFull[]; total: number } = {
+    data: [],
+    total: 0,
+  };
+  try {
+    if (keyword) {
+      getProducts = await productRequest.getList({ keyword: keyword });
+    } else if (eventPath === "grate") {
+      getProducts = await productRequest.getGrate(5);
+    } else if (eventPath === "new") {
+      getProducts = await productRequest.getNew(5);
+    } else {
+      // -- 優先順序：一般次分類、活動次分類 > 主分類、主活動
+      getProducts = await productRequest.getList({
+        ...(subCatPath &&
+          activeSubCat && { sub_category_id: activeSubCat.id.toString() }),
+        ...(!subCatPath &&
+          activeMainCat && { category_id: activeMainCat.id.toString() }),
+        ...(subEventPath &&
+          activeSubEvent && { sub_event_id: activeSubEvent.id.toString() }),
+        ...(!subEventPath &&
+          activeEvent && { event_id: activeEvent.id.toString() }),
+        page: currentPage,
+        pageSize: limit,
+      });
+    }
+  } catch (error) {
+    console.error("商品列表載入失敗:", error);
   }
+
   const { data: productData, total: totalData } = getProducts;
 
   // const productRes = await productRequest.getAll<ProductPage>({
@@ -243,6 +252,7 @@ export default async function ProductList({
                 <ProductListLayout
                   productData={productData}
                   currentPage={currentPage}
+                  total={totalData}
                 />
               </section>
               {/* {分頁碼} */}

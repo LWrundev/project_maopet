@@ -1,6 +1,6 @@
 "use client";
 import clsx from "clsx";
-import Link from "next/link";
+
 import ProductCard from "@/components/card/ProductCard";
 import { ProductFull } from "@/types";
 
@@ -8,11 +8,12 @@ import { ProductFull } from "@/types";
 export default function ProductListLayout({
   productData,
   currentPage,
+  total,
 }: {
   productData: ProductFull[];
   currentPage: number;
+  total: number;
 }) {
-  const totalData = productData.length;
   return (
     <>
       {
@@ -31,10 +32,10 @@ export default function ProductListLayout({
         )
       }
       <p className="mb-lg-24 mt-0 mb-12">
-        共<span className="fw-bold mx-4">{totalData}</span>項商品
+        共<span className="fw-bold mx-4">{total}</span>項商品
       </p>
       <div className="row gy-24">
-        {totalData <= 0 && (
+        {total <= 0 && (
           <div className="col">
             <p
               className={clsx(
@@ -56,7 +57,7 @@ export default function ProductListLayout({
             </p>
           </div>
         )}
-        {totalData > 0 &&
+        {total > 0 &&
           productData.map((product) => (
             <div className="col-lg-4 col-6" key={product.id}>
               <ProductCard product={product} />
