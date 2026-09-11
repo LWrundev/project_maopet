@@ -1,5 +1,5 @@
 import { createSupabaseServer } from "@/lib/supabase/server";
-import type { ProductFull, ProductDetail, Product } from "@/types";
+import type { ProductFull, ProductDetail } from "@/types";
 
 export const productRequest = {
   //-- ✅依條件篩選資料：筆數，無參數則為取全部
@@ -46,6 +46,22 @@ export const productRequest = {
         )
         .eq("product_event_join.event_id", options.event_id);
 
+      if (error)
+        throw new Error(
+          `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
+        );
+      return { data: data ?? [], total: count ?? 0 };
+    }
+
+    // -- ❕sub_event_id 也要特別處理
+    if (options!.sub_event_id) {
+      const { data, error, count } = await supabase
+        .from("products")
+        .select(
+          "*,product_sub_event_join!inner(sub_event_id),tags(label),product_skus(price,sold_count)",
+          { count: "exact" },
+        )
+        .eq("product_sub_event_join.sub_event_id", options?.sub_event_id);
       if (error)
         throw new Error(
           `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
