@@ -124,12 +124,14 @@ export default function SelectArea({ product }: { product: ProductDetail }) {
             "fw-bold fs-14",
           )}
           onClick={handelCart}
+          disabled={selectedSku.stock === 0}
         >
-          加入購物車
+          {selectedSku.stock === 0 ? "尚無庫存" : "加入購物車"}
         </button>
         <button
           type="button"
           className={clsx("btn btn-main rounded-pill", "w-50", "fw-bold fs-14")}
+          disabled={selectedSku.stock === 0}
         >
           {selectedSku.stock === 0 ? "尚無庫存" : "直接購買"}
         </button>

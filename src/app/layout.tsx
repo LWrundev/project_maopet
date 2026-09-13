@@ -13,7 +13,6 @@ import CartSync from "@/components/providers/CartSync";
 import FavListSync from "@/components/providers/FavListSync";
 
 // - 套用本地端字體檔
-
 const mainFont = localFont({
   src: [
     {
