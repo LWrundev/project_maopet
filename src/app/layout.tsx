@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+
 import StoreProvider from "@/store/StoreProvider";
 import { Geist, Geist_Mono } from "next/font/google";
 import "../styles/all.scss";
@@ -10,6 +12,22 @@ import FavListBtn from "@/components/layout/Favorite/FavListBtn";
 import CartSync from "@/components/providers/CartSync";
 import FavListSync from "@/components/providers/FavListSync";
 
+// - 套用本地端字體檔
+const mainFont = localFont({
+  src: [
+    {
+      path: "../../public/font/GenSenRounded2TW-R.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../../public/font/GenSenRounded2TW-B.otf",
+      weight: "700",
+      style: "bold",
+    },
+  ],
+  variable: "--font-custom",
+});
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -63,10 +81,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="zh-TW"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-    >
+    <html lang="zh-TW" className={`${mainFont.variable} ${geistMono.variable}`}>
       <body className="bg-sd-1">
         <BootstrapClient />
         <StoreProvider>

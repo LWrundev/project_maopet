@@ -6,6 +6,8 @@ import { useMemo } from "react";
 import { PawPrintIcon } from "@phosphor-icons/react";
 import { CategoryItem } from "@/types";
 
+// - 商品列表頁中麵包屑連結
+
 export default function Breadcrumb({
   mainCatPath,
   categorise,

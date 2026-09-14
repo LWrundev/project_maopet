@@ -10,7 +10,7 @@ import ProductTabbed from "./_components/ProductTabbed";
 import Recommen from "./_components/Recommen";
 
 import FavBtn from "../../../components/button/FavBtn";
-import { ProductFull } from "@/types";
+import { ProductDetail, ProductFull } from "@/types";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -29,6 +29,9 @@ export async function generateMetadata({ params }: PageProps) {
       images: [
         {
           url: product.main_image,
+          alt: product.title,
+          width: 400,
+          height: 400,
         },
       ],
       type: "website",
@@ -38,13 +41,21 @@ export async function generateMetadata({ params }: PageProps) {
 
 export default async function ProductDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const product = await productRequest.getOne(id);
+  let product: ProductDetail;
+
+  try {
+    product = await productRequest.getOne(id);
+  } catch (error) {
+    console.error("[ProductDetailPage] 商品資料載入失敗:", error);
+    throw error;
+  }
+
   // -- 抓取"推薦商品"
   let recommenList: ProductFull[] = [];
   try {
     recommenList = await productRequest.getRecommen(product.sub_category_id, 4);
   } catch (error) {
-    // console.error("[ProductDetailPage] 推薦商品載入失敗:", error);
+    console.error("[ProductDetailPage] 推薦商品載入失敗:", error);
     recommenList = [];
   }
 

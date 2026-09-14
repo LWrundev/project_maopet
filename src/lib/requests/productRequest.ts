@@ -1,5 +1,5 @@
 import { createSupabaseServer } from "@/lib/supabase/server";
-import type { ProductFull, ProductDetail, Product } from "@/types";
+import type { ProductFull, ProductDetail } from "@/types";
 
 export const productRequest = {
   //-- ✅依條件篩選資料：筆數，無參數則為取全部
@@ -23,7 +23,7 @@ export const productRequest = {
     return data ?? [];
   },
 
-  //-- ✅依條件篩選資料：分類、頁碼，無參數則為取全部；回傳 total :總共抓幾筆資料
+  //-- ✅依條件篩選資料：分類、頁碼，無參數則不請求；回傳 total : 總共抓幾筆資料
   getList: async (options?: {
     keyword?: string;
     category_id?: string;
@@ -37,23 +37,43 @@ export const productRequest = {
 
     // --❕event_id 要從join表抓來，需特別處理:❕
     // ---  根據有沒有 event_id 決定 select 的內容
-    if (options?.event_id) {
-      const { data, error, count } = await supabase
-        .from("products")
-        .select(
-          "*,product_event_join!inner(event_id),tags(label),product_skus(price,sold_count)",
-          { count: "exact" },
-        )
-        .eq("product_event_join.event_id", options.event_id);
+    if (options && "event_id" in options) {
+      if (options?.event_id) {
+        const { data, error, count } = await supabase
+          .from("products")
+          .select(
+            "*,product_event_join!inner(event_id),tags(label),product_skus(price,sold_count)",
+            { count: "exact" },
+          )
+          .eq("product_event_join.event_id", options.event_id);
 
-      if (error)
-        throw new Error(
-          `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
-        );
-      return { data: data ?? [], total: count ?? 0 };
+        if (error)
+          throw new Error(
+            `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
+          );
+        return { data: data ?? [], total: count ?? 0 };
+      }
     }
 
-    // -- 根據不同參數給 request 加條件
+    // -- ❕sub_event_id 也要特別處理
+    if (options && "sub_event_id" in options) {
+      if (options!.sub_event_id) {
+        const { data, error, count } = await supabase
+          .from("products")
+          .select(
+            "*,product_sub_event_join!inner(sub_event_id),tags(label),product_skus(price,sold_count)",
+            { count: "exact" },
+          )
+          .eq("product_sub_event_join.sub_event_id", options?.sub_event_id);
+        if (error)
+          throw new Error(
+            `[productRequest.getList]: ${error.message} (Code: ${error.code})`,
+          );
+        return { data: data ?? [], total: count ?? 0 };
+      }
+    }
+
+    // -- ❕根據不同參數給 request 加條件
     let query = supabase
       .from("products")
       .select("*, tags(label), product_skus(price,sold_count)", {
@@ -61,15 +81,22 @@ export const productRequest = {
       });
 
     // -- 搜尋關鍵字
-    if (options?.keyword) query = query.ilike("title", `%${options.keyword}%`);
+    if (options?.keyword !== undefined) {
+      if (options?.keyword)
+        query = query.ilike("title", `%${options.keyword}%`);
+    }
 
     // -- 選擇主分類
-    if (options?.category_id) {
-      query = query.eq("category_id", options.category_id);
+    if (options && "category_id" in options) {
+      if (options?.category_id) {
+        query = query.eq("category_id", options.category_id);
+      }
     }
     // -- 選擇次分類
-    if (options?.sub_category_id) {
-      query = query.eq("sub_category_id", options.sub_category_id);
+    if (options && "sub_category_id" in options) {
+      if (options?.sub_category_id) {
+        query = query.eq("sub_category_id", options.sub_category_id);
+      }
     }
     // -- 設定頁碼條件 : from, to = 第n 筆~第m 筆
     if (options?.page && options?.pageSize) {

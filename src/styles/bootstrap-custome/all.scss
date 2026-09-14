@@ -47,6 +47,7 @@ $utilities: map-merge(
 body {
   // 內文預設使用 2% (Normal)
   letter-spacing: map-get($letter-spacings, "n");
+  font-family: var(--font-custom); // - 套用自定義的字體變數
 }
 
 h1,
